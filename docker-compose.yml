@@ -1,0 +1,32 @@
+services:
+
+   api: #Serviço da API GoLang
+      build: . #Construir a imagem a partir do Dockerfile na raiz do projeto
+      container_name: clientes-api-go #Nome do container
+      restart: always #Iniciar ou reiniciar o container automaticamente
+      ports:
+        - "8081:8081" #Porta externa (windows) / Porta interna (Docker)
+      environment:
+        DB_HOST: postgres # Host do banco de dados (nome do serviço postgres)
+        DB_PORT: 5432 # Porta do banco de dados
+        DB_USER: clientes-api-user # Usuario do banco de dados
+        DB_PASSWORD: clientes-api-pass # Senha do usuario do banco de dados
+        DB_NAME: clientes-api-db # Nome do banco de dados     
+      depends_on:
+        - postgres # Garante que o serviço do Postgres seja iniciado antes da API
+
+   postgres: #Nome do serviço
+      image: postgres:16 #Imagem (instalador) do Postgres
+      container_name: clientes-api-postgres #Nome do container
+      restart: always #Iniciar ou reiniciar o container automaticamente
+      ports:
+        - "5434:5432" #Porta externa (windows) / Porta interna (Docker)
+      environment:
+        POSTGRES_DB: clientes-api-db #Nome do banco de dados
+        POSTGRES_USER: clientes-api-user #Usuario do banco de dados
+        POSTGRES_PASSWORD: clientes-api-pass #Senha do usuario
+      volumes:
+        - postgres_data_clientes:/var/lib/postgresql/data
+
+volumes:
+  postgres_data_clientes:

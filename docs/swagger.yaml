@@ -1,0 +1,212 @@
+basePath: /
+definitions:
+  dtos.ClienteRequestDTO:
+    properties:
+      email:
+        type: string
+      nome:
+        description: Atributos da classe
+        type: string
+      telefone:
+        type: string
+    required:
+    - email
+    - nome
+    - telefone
+    type: object
+  dtos.ClienteResponseDTO:
+    properties:
+      email:
+        type: string
+      id:
+        description: Atributos da classe
+        type: integer
+      nome:
+        type: string
+      telefone:
+        type: string
+    type: object
+host: localhost:8081
+info:
+  contact:
+    email: contato@cotiinformatica.com.br
+    name: COTI Informática
+  description: API REST para cadastro de clientes usando Go, Gin e GORM
+  termsOfService: http://swagger.io/terms/
+  title: API de Clientes
+  version: "1.0"
+paths:
+  /api/v1/clientes:
+    get:
+      description: Consulta todos os clientes no sistema
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dtos.ClienteResponseDTO'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Listar todos os clientes
+      tags:
+      - Clientes
+    post:
+      consumes:
+      - application/json
+      description: Cadastra um novo cliente no sistema
+      parameters:
+      - description: Dados do cliente
+        in: body
+        name: cliente
+        required: true
+        schema:
+          $ref: '#/definitions/dtos.ClienteRequestDTO'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dtos.ClienteResponseDTO'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Criar um novo cliente
+      tags:
+      - Clientes
+  /api/v1/clientes/{id}:
+    delete:
+      description: Exclui um cliente no sistema
+      parameters:
+      - description: ID do cliente
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dtos.ClienteResponseDTO'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Excluir um cliente
+      tags:
+      - Clientes
+    get:
+      description: Consulta um cliente no sistema pelo ID
+      parameters:
+      - description: ID do cliente
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dtos.ClienteResponseDTO'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Obter um cliente pelo ID
+      tags:
+      - Clientes
+    put:
+      consumes:
+      - application/json
+      description: Atualiza um cliente no sistema
+      parameters:
+      - description: ID do cliente
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Dados do cliente
+        in: body
+        name: cliente
+        required: true
+        schema:
+          $ref: '#/definitions/dtos.ClienteRequestDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dtos.ClienteResponseDTO'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Atualizar os dados de um cliente
+      tags:
+      - Clientes
+schemes:
+- http
+swagger: "2.0"
